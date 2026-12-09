@@ -26,7 +26,6 @@ const Pricing = () => {
           name: "Residency Membership",
           price: "35000",
           priceCurrency: "INR",
-          availability: "https://schema.org/LimitedAvailability",
           description: "Monthly all-inclusive startup residency membership.",
         },
         {
@@ -34,7 +33,6 @@ const Pricing = () => {
           name: "Daily Co-Working Pass",
           price: "500",
           priceCurrency: "INR",
-          availability: "https://schema.org/InStock",
           description: "Full day workspace access with WiFi and community lunch.",
         },
         {
@@ -42,7 +40,6 @@ const Pricing = () => {
           name: "Monthly Co-Working Pass",
           price: "5000",
           priceCurrency: "INR",
-          availability: "https://schema.org/InStock",
           description: "Unlimited monthly workspace access with events and workshops.",
         },
       ],

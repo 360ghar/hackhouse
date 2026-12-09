@@ -28,10 +28,8 @@
     },
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Sector 50",
       "addressLocality": "Gurgaon",
       "addressRegion": "Haryana",
-      "postalCode": "122009",
       "addressCountry": "IN"
     }
   },
@@ -61,30 +59,9 @@
     "priceRange": "₹35,000",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Sector 50",
       "addressLocality": "Gurgaon",
       "addressRegion": "Haryana",
-      "postalCode": "122009",
       "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "28.4595",
-      "longitude": "77.0266"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-      ],
-      "opens": "00:00",
-      "closes": "23:59"
     },
     "amenityFeature": [
       {
@@ -131,8 +108,6 @@
     "url": "https://hackhouse.in/pricing",
     "price": "35000",
     "priceCurrency": "INR",
-    "priceValidUntil": "2027-03-31",
-    "availability": "https://schema.org/LimitedAvailability",
     "category": "Startup Residency",
     "offeredBy": {
       "@id": "https://hackhouse.in/#organization"
@@ -189,7 +164,6 @@
     "about": {
       "@id": "https://hackhouse.in/#organization"
     },
-    "dateModified": "2026-06-18",
     "speakable": {
       "@type": "SpeakableSpecification",
       "cssSelector": [
@@ -197,101 +171,6 @@
         "#faq"
       ]
     }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": "https://hackhouse.in/#faq",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "What is a hacker house?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A hacker house is a shared living space where builders, developers, founders, designers, and creators live together for an intense period to build projects, collaborate deeply, and accelerate their startups. Think of it as an ashram for startup energy."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Who is HackHouse for?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "HackHouse is for early-stage founders, developers, designers, and tech professionals who are actively building something, whether it's a startup, side project, or open-source tool. We look for people who are ambitious, collaborative, and want to be part of a high-energy community."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How long can I stay at HackHouse?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The minimum stay is 1 month, and most residents stay for 2-6 months. We're flexible with extensions based on your progress and fit with the community. Some of our best success stories came from longer stays."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What's included in the ₹35,000/month at HackHouse?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Everything you need: fully-furnished double-sharing room, 3 meals daily, 1 Gbps internet with 24x7 backup, shared access to premium AI tools (Claude Max, Cursor, ChatGPT, etc.), weekly events, mentorship sessions, and a curated community of 8 builders."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I get selected for HackHouse?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Apply through our form, and we'll schedule a 15-minute chat to understand your goals and what you're building. We select based on ambition, what you're working on, and potential fit with the current cohort. We notify within 48 hours."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I try HackHouse before committing?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes! We offer daily passes (₹500) and monthly co-working passes (₹5,000) so you can experience the space and community before deciding to move in."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Where is HackHouse located in Gurgaon?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "We're located in Sector 50, Gurgaon, close to major tech hubs and well-connected by metro to Delhi NCR. The exact address is shared after your application is approved."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is there a selection process for HackHouse?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we're selective to ensure a high-quality community. We look for builders who are actively working on projects, have clear goals, and will contribute positively to the house culture. It's not just about credentials, it's about energy and intent."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is HackHouse different from a regular PG?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A PG just gives you a bed. HackHouse gives you a curated community of builders, premium AI tools worth ₹20,000+/month, weekly mentorship, and demo day prep. It's built for people shipping things, not just renting a room."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is HackHouse accessible from Delhi?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes! We're in Gurgaon with excellent metro connectivity to Delhi NCR via the Yellow Line and Rapid Metro. Most residents commute easily between HackHouse and Delhi for meetings, events, or networking."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you offer refunds if it's not a good fit?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. If HackHouse isn't working out, we offer a pro-rated refund for any unused days within your first week. After the first week, refunds follow your agreement terms. Just talk to us and we'll sort it out fairly."
-        }
-      }
-    ]
   },
   {
     "@context": "https://schema.org",

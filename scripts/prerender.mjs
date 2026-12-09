@@ -3,7 +3,9 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { render } from "../node_modules/.cache/hackhouse-ssr/render.js";
 const template = await readFile("dist/index.html", "utf8");
-assert.ok(template.includes('<div id="root"></div>'));
+for (const marker of ["</head>", '<div id="root"></div>']) {
+  assert.equal(template.split(marker).length, 2, `expected exactly one ${marker} in HTML template`);
+}
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]));
 assert.ok(urls.length > 1);

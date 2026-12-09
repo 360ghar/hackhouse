@@ -7,8 +7,8 @@ import { chromium } from "playwright-core";
 const dist = new URL("../dist/", import.meta.url);
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost").pathname;
-  if (path !== "/pricing/" && !/^\/assets\/[\w.-]+$/.test(path)) { res.writeHead(404).end(); return; }
-  const file = path === "/pricing/" ? "pricing/index.html" : path.slice(1);
+  if (path !== "/" && path !== "/pricing/" && !/^\/assets\/[\w.-]+$/.test(path)) { res.writeHead(404).end(); return; }
+  const file = path === "/" ? "index.html" : path === "/pricing/" ? "pricing/index.html" : path.slice(1);
   try {
     const bytes = await readFile(new URL(file, dist));
     res.setHeader("Content-Type", file.endsWith(".css") ? "text/css" :
@@ -46,6 +46,27 @@ try {
       assert.ok(await readSections(), `content hidden after JavaScript, ${reducedMotion}`);
     } finally { releaseBundle(); await page.close(); }
   }
+  // Compare the exact pre-rendered structured claims with answers a visitor
+  // can reveal, rather than checking two copies of the source fixture.
+  const home = await browser.newPage();
+  try {
+    await home.route(/^https:\/\//, route => route.abort());
+    const response = await home.goto(`http://127.0.0.1:${server.address().port}/`);
+    const html = await response.text();
+    const graphs = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .flatMap(match => JSON.parse(match[1]));
+    const faq = graphs.filter(node => node["@type"] === "FAQPage");
+    assert.equal(faq.length, 1);
+    assert.doesNotMatch(JSON.stringify(graphs), /"(geo|openingHoursSpecification|priceValidUntil|availability)":/);
+    const buttons = home.locator("#faq button");
+    assert.equal(await buttons.count(), faq[0].mainEntity.length);
+    for (const item of faq[0].mainEntity) {
+      const button = home.getByRole("button", { name: item.name, exact: true });
+      await button.click();
+      const answer = home.locator("#faq [role=region]:visible");
+      await answer.getByText(item.acceptedAnswer.text, { exact: true }).waitFor();
+    }
+  } finally { await home.close(); }
   console.log("Pricing sections visible while bundle held and after interactive, both motion modes.");
 } finally {
   await browser?.close();
