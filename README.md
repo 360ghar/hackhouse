@@ -102,3 +102,5 @@ MIT
 ### Static search pages
 
 Run `npm run build` and publish the generated `dist/` directory. The postbuild step renders actual React pages for each URL in `public/sitemap.xml` and checks their canonical tags. Serve existing route directories before an SPA fallback; use `dist/404.html` as the error document with HTTP 404 for unknown paths.
+
+Browser regression: after the build, run `npx playwright-core install chromium` (or set `CHROME_BIN` to an existing Chromium), then `node scripts/test-static-visibility.mjs`. This checks the pricing content while the app script is delayed, in both motion modes, then verifies the application dialog works after the script loads.
