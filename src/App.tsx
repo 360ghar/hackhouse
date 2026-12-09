@@ -14,6 +14,19 @@ import ScrollToTop from "@/components/ScrollToTop";
 
 const queryClient = new QueryClient();
 
+export const PageRoutes = () => (
+  <Routes>
+    <Route path="/" element={<Index />} />
+    <Route path="/blog" element={<Blog />} />
+    <Route path="/blog/:slug" element={<BlogPost />} />
+    <Route path="/co-living-gurgaon" element={<CoLivingGurgaon />} />
+    <Route path="/hacker-house-india" element={<HackerHouseIndia />} />
+    <Route path="/pricing" element={<Pricing />} />
+    {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+    <Route path="*" element={<NotFound />} />
+  </Routes>
+);
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <HelmetProvider>
@@ -24,16 +37,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/co-living-gurgaon" element={<CoLivingGurgaon />} />
-            <Route path="/hacker-house-india" element={<HackerHouseIndia />} />
-            <Route path="/pricing" element={<Pricing />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <PageRoutes />
         </BrowserRouter>
       </TooltipProvider>
     </HelmetProvider>

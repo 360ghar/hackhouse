@@ -27,11 +27,10 @@ const SEO = ({
       <title>{title}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
-      {noindex ? (
-        <meta name="robots" content="noindex, follow" />
-      ) : (
-        canonical && <link rel="canonical" href={url} />
-      )}
+      <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
+      {!noindex && url && <link rel="canonical" href={url} />}
+      {url && <link rel="alternate" hrefLang="en-IN" href={url} />}
+      {url && <link rel="alternate" hrefLang="x-default" href={url} />}
       <meta property="og:type" content={ogType} />
       {url && <meta property="og:url" content={url} />}
       <meta property="og:title" content={title} />
@@ -49,7 +48,7 @@ const SEO = ({
       <meta name="twitter:image" content={`${SITE}/og-image.png`} />
       {jsonLd && (
         <script type="application/ld+json">
-          {JSON.stringify(jsonLd)}
+          {JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
         </script>
       )}
     </Helmet>

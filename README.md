@@ -98,3 +98,7 @@ This project can be deployed to any static hosting service:
 ## License
 
 MIT
+
+### Static search pages
+
+Run `npm run build` and publish the generated `dist/` directory. The postbuild step renders actual React pages for each URL in `public/sitemap.xml` and checks their canonical tags. Serve existing route directories before an SPA fallback; use `dist/404.html` as the error document with HTTP 404 for unknown paths.
