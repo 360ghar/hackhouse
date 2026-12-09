@@ -5,10 +5,15 @@ import { createServer } from "node:http";
 import { chromium } from "playwright-core";
 
 const dist = new URL("../dist/", import.meta.url);
+const sitemap = await readFile(new URL("sitemap.xml", dist), "utf8");
+const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+const files = new Map(routes.map(path => [path, (path.slice(1) ? path.slice(1) + "/" : "") + "index.html"]));
+files.set("/404.html", "404.html");
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost").pathname;
-  if (path !== "/" && path !== "/pricing/" && !/^\/assets\/[\w.-]+$/.test(path)) { res.writeHead(404).end(); return; }
-  const file = path === "/" ? "index.html" : path === "/pricing/" ? "pricing/index.html" : path.slice(1);
+  const file = files.get(path.replace(/\/+$/, "") || "/") ||
+    (/^\/assets\/[\w.-]+$/.test(path) && path.slice(1));
+  if (!file) { res.writeHead(404).end(); return; }
   try {
     const bytes = await readFile(new URL(file, dist));
     res.setHeader("Content-Type", file.endsWith(".css") ? "text/css" :
@@ -46,6 +51,30 @@ try {
       assert.ok(await readSections(), `content hidden after JavaScript, ${reducedMotion}`);
     } finally { releaseBundle(); await page.close(); }
   }
+  // Test the document across a timezone boundary and retain a real DOM
+  // reference before JS is allowed to run, catching a silent client remount.
+  for (const path of files.keys()) {
+    const page = await browser.newPage({ timezoneId: "America/Los_Angeles" });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("console", msg => {
+      if (msg.type() === "error" && /hydrat|Minified React error/i.test(msg.text())) errors.push(msg.text());
+    });
+    await page.route(/^https:\/\//, route => route.abort());
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route("**/assets/*.js", async route => { await held; await route.continue(); });
+    try {
+      await page.goto(`http://127.0.0.1:${server.address().port}${path}`, { waitUntil: "commit" });
+      const before = await page.locator("h1").elementHandle();
+      assert.ok(before, path);
+      release();
+      await page.waitForLoadState("load");
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.ok(await before.evaluate(el => el === document.querySelector("h1")), `static DOM replaced: ${path}`);
+      assert.deepEqual(errors, [], path);
+    } finally { release(); await page.close(); }
+  }
   // Compare the exact pre-rendered structured claims with answers a visitor
   // can reveal, rather than checking two copies of the source fixture.
   const home = await browser.newPage();
@@ -67,7 +96,7 @@ try {
       await answer.getByText(item.acceptedAnswer.text, { exact: true }).waitFor();
     }
   } finally { await home.close(); }
-  console.log("Pricing sections visible while bundle held and after interactive, both motion modes.");
+  console.log("All ten static documents hydrated in place; pricing and FAQ interactions passed.");
 } finally {
   await browser?.close();
   server.closeAllConnections();

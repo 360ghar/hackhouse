@@ -98,7 +98,7 @@ const Footer = () => {
 
         <div className="border-t border-border mt-8 pt-8 text-center">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} HackHouse Gurgaon. All rights reserved.
+            © HackHouse Gurgaon. All rights reserved.
           </p>
         </div>
       </div>

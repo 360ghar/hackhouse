@@ -1,8 +1,8 @@
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { HelmetProvider } from "react-helmet-async";
+import { Routes, Route } from "react-router-dom";
+import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import Index from "./pages/Index";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
@@ -14,7 +14,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 
 const queryClient = new QueryClient();
 
-export const PageRoutes = () => (
+const PageRoutes = () => (
   <Routes>
     <Route path="/" element={<Index />} />
     <Route path="/blog" element={<Blog />} />
@@ -27,18 +27,16 @@ export const PageRoutes = () => (
   </Routes>
 );
 
-const App = () => (
+const App = ({ helmetContext }: { helmetContext?: { helmet: HelmetServerState } }) => (
   <QueryClientProvider client={queryClient}>
-    <HelmetProvider>
+    <HelmetProvider context={helmetContext}>
       <a href="#main-content" className="skip-to-content">
         Skip to content
       </a>
       <TooltipProvider>
         <Sonner />
-        <BrowserRouter>
-          <ScrollToTop />
-          <PageRoutes />
-        </BrowserRouter>
+        <ScrollToTop />
+        <PageRoutes />
       </TooltipProvider>
     </HelmetProvider>
   </QueryClientProvider>

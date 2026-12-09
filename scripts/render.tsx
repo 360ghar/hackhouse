@@ -1,17 +1,14 @@
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
-import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
-import { PageRoutes } from "../src/App";
+import type { HelmetServerState } from "react-helmet-async";
+import App from "../src/App";
 
 export function render(path: string) {
   const context = {} as { helmet: HelmetServerState };
   const body = renderToString(
-    <HelmetProvider context={context}>
-      <StaticRouter location={path}>
-        <a href="#main-content" className="skip-to-content">Skip to content</a>
-        <PageRoutes />
-      </StaticRouter>
-    </HelmetProvider>,
+    <StaticRouter location={path}>
+      <App helmetContext={context} />
+    </StaticRouter>,
   );
   const { title, meta, link, script } = context.helmet;
   return { head: [title, meta, link, script].join("\n"), body };

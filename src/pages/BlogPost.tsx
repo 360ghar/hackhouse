@@ -74,7 +74,7 @@ const BlogPost = () => {
             <span className="glass px-3 py-1 rounded-full text-accent">{post.category}</span>
             <span className="flex items-center gap-1.5">
               <Calendar className="w-4 h-4" />
-              {new Date(post.datePublished).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })}
+              {new Date(post.datePublished).toLocaleDateString("en-IN", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })}
             </span>
             <span className="flex items-center gap-1.5">
               <Clock className="w-4 h-4" />

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
-import { render } from "../node_modules/.cache/hackhouse-ssr/render.js";
+import { render } from "../node_modules/.cache/hackhouse-ssr/render.mjs";
 const template = await readFile("dist/index.html", "utf8");
 for (const marker of ["</head>", '<div id="root"></div>']) {
   assert.equal(template.split(marker).length, 2, `expected exactly one ${marker} in HTML template`);
@@ -26,6 +26,6 @@ for (const url of [...urls, new URL("https://hackhouse.in/404.html")]) {
   const output = path === "/404.html" ? "dist/404.html" : join("dist", path, "index.html");
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, template.replace("</head>", () => head + "</head>")
-    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`));
+    .replace('<div id="root"></div>', () => `<div id="root" data-prerender-path="${path}">${body}</div>`));
 }
 console.log(`Prerendered ${urls.length} sitemap routes and the noindex 404 page.`);

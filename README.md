@@ -28,7 +28,7 @@ HackHouse Gurgaon offers a fully-furnished living space designed for builders, p
 
 ### Prerequisites
 
-- Node.js 18+ and npm installed
+- Node.js 20+ and npm for the complete development and browser-test workflow.
 
 ### Installation
 
