@@ -28,7 +28,7 @@ HackHouse Gurgaon offers a fully-furnished living space designed for builders, p
 
 ### Prerequisites
 
-- Node.js 18+ and npm installed
+- Node.js 20+ and npm for the complete development and browser-test workflow.
 
 ### Installation
 
@@ -94,6 +94,12 @@ This project can be deployed to any static hosting service:
 - **Vercel** - `npm run build` and deploy the `dist` folder
 - **Netlify** - Connect your repo and enable Vite build
 - **GitHub Pages** - Use `gh-pages` for deployment
+
+### Static search pages
+
+Run `npm run build` and publish the generated `dist/` directory. The postbuild step renders actual React pages for each URL in `public/sitemap.xml` and checks their canonical tags. Serve existing route directories before an SPA fallback; use `dist/404.html` as the error document with HTTP 404 for unknown paths.
+
+Browser regression: after the build, run `npx playwright-core install chromium` (or set `CHROME_BIN` to an existing Chromium), then `node scripts/test-static-visibility.mjs`. This checks the pricing content while the app script is delayed, in both motion modes, then verifies the application dialog works after the script loads.
 
 ## License
 

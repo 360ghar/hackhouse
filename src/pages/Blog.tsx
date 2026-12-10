@@ -64,7 +64,7 @@ const Blog = () => {
                   <span className="text-accent font-medium">{post.category}</span>
                   <span className="flex items-center gap-1">
                     <Calendar className="w-3 h-3" />
-                    {new Date(post.datePublished).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}
+                    {new Date(post.datePublished).toLocaleDateString("en-IN", { timeZone: "UTC", month: "short", year: "numeric" })}
                   </span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" />

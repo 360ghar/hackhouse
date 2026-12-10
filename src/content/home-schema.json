@@ -1,0 +1,188 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://hackhouse.in/#organization",
+    "name": "HackHouse Gurgaon",
+    "alternateName": [
+      "HackHouse",
+      "HackHouse GGN",
+      "HackHouse India"
+    ],
+    "url": "https://hackhouse.in",
+    "logo": "https://hackhouse.in/logo.png",
+    "image": "https://hackhouse.in/og-image.png",
+    "description": "A startup residency for founders, developers, and builders in Gurgaon, India. Get ₹60,000+ worth of resources for just ₹35,000/month.",
+    "telephone": "+91-9999900876",
+    "email": "hello@hackhouse.in",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+91-9999900876",
+      "email": "hello@hackhouse.in",
+      "url": "https://hackhouse.in",
+      "availableLanguage": [
+        "English",
+        "Hindi"
+      ]
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Gurgaon",
+      "addressRegion": "Haryana",
+      "addressCountry": "IN"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://hackhouse.in/#website",
+    "name": "HackHouse Gurgaon",
+    "url": "https://hackhouse.in",
+    "description": "Startup residency for founders, developers, and builders in Gurgaon, India",
+    "inLanguage": "en-IN",
+    "publisher": {
+      "@id": "https://hackhouse.in/#organization"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "@id": "https://hackhouse.in/#lodgingbusiness",
+    "name": "HackHouse Gurgaon",
+    "alternateName": "HackHouse Startup Residency",
+    "description": "Startup residency for founders, developers, and builders in Gurgaon, India. Fully-furnished stay, 3 meals daily, 1 Gbps internet, premium AI tools, and a curated community of 8 builders.",
+    "url": "https://hackhouse.in",
+    "image": "https://hackhouse.in/og-image.png",
+    "telephone": "+91-9999900876",
+    "email": "hello@hackhouse.in",
+    "priceRange": "₹35,000",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Gurgaon",
+      "addressRegion": "Haryana",
+      "addressCountry": "IN"
+    },
+    "amenityFeature": [
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "High-Speed Internet",
+        "description": "1 Gbps fiber internet with 24x7 backup",
+        "value": "1 Gbps"
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Meals Included",
+        "description": "3 nutritious meals daily prepared fresh",
+        "value": "3 meals/day"
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Premium AI Tools",
+        "description": "Shared access to Claude Max, ChatGPT Business, Cursor Pro, and more",
+        "value": "15+ tools"
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Co-Working Space",
+        "description": "Dedicated workspace with meeting room access",
+        "value": "Included"
+      },
+      {
+        "@type": "LocationFeatureSpecification",
+        "name": "Mentorship",
+        "description": "Weekly mentorship from experienced founders",
+        "value": "Weekly sessions"
+      }
+    ],
+    "offers": {
+      "@id": "https://hackhouse.in/#offer-coliving"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Offer",
+    "@id": "https://hackhouse.in/#offer-coliving",
+    "name": "HackHouse Residency Membership",
+    "description": "Fully-furnished double-sharing room, 3 meals daily, 1 Gbps internet with 24x7 backup, shared access to premium AI tools, weekly events, mentorship sessions, and a curated community of 8 builders.",
+    "url": "https://hackhouse.in/pricing",
+    "price": "35000",
+    "priceCurrency": "INR",
+    "category": "Startup Residency",
+    "offeredBy": {
+      "@id": "https://hackhouse.in/#organization"
+    },
+    "eligibleDuration": {
+      "@type": "QuantitativeValue",
+      "minValue": 1,
+      "unitCode": "MON",
+      "description": "Minimum 1 month stay"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to join HackHouse Gurgaon",
+    "description": "A 4-step process to apply, get selected, and move into HackHouse, a startup residency for founders and developers in Gurgaon.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Apply online",
+        "text": "Fill out a quick form about yourself and what you are building."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Quick chat",
+        "text": "A 15-minute call to understand your goals and whether HackHouse is a good fit."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Get selected",
+        "text": "We notify you within 48 hours of your application."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Move in",
+        "text": "Pack your bags and join the tribe of 8 curated builders."
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://hackhouse.in/#webpage",
+    "url": "https://hackhouse.in/",
+    "name": "HackHouse Gurgaon — Startup Residency for Founders & Builders",
+    "inLanguage": "en-IN",
+    "isPartOf": {
+      "@id": "https://hackhouse.in/#website"
+    },
+    "about": {
+      "@id": "https://hackhouse.in/#organization"
+    },
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": [
+        "#hero-headline",
+        "#faq"
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": "https://hackhouse.in/#breadcrumb",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://hackhouse.in"
+      }
+    ]
+  }
+]

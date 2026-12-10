@@ -26,7 +26,6 @@ const CoLivingGurgaon = () => {
         "@type": "Offer",
         price: "35000",
         priceCurrency: "INR",
-        availability: "https://schema.org/LimitedAvailability",
       },
     },
     {
